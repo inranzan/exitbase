@@ -12,3 +12,4 @@ docker-compose*
 .prettier*
 .eslint*
 README.md
+client

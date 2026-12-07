@@ -1,5 +1,17 @@
 import winston from "winston";
 
+// use console transport on vercel to avoid read-only filesystem errors
+const transports = process.env.VERCEL
+    ? [new winston.transports.Console()]
+    : [
+          new winston.transports.File({
+              filename: "logs/error.log",
+              level: "error",
+          }),
+
+          new winston.transports.File({ filename: "logs/combined.log" }),
+      ];
+
 const logger = winston.createLogger({
     level: process.env.LOG_LEVEL || "info",
     format: winston.format.combine(
@@ -8,21 +20,16 @@ const logger = winston.createLogger({
         winston.format.json()
     ),
     defaultMeta: { service: "exitbase-api" },
-    transports: [
-        new winston.transports.File({
-            filename: "logs/error.log",
-            level: "error",
-        }),
-
-        new winston.transports.File({ filename: "logs/combined.log" }),
-    ],
+    transports,
 });
 
-if (process.env.NODE_ENV !== "production") {
+// enable readable console logs outside production and vercel
+if (!process.env.VERCEL && process.env.NODE_ENV !== "production") {
     logger.add(
         new winston.transports.Console({
             format: winston.format.combine(
-                (winston.format.colorize(), winston.format.simple())
+                winston.format.colorize(),
+                winston.format.simple()
             ),
         })
     );

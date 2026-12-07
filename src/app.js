@@ -10,6 +10,10 @@ import saasRoutes from "./routes/saas.route.js";
 import securityMiddleware from "./middleware/security.middleware.js";
 
 const app = express();
+
+// trust reverse proxy headers on deployment
+app.set("trust proxy", 1);
+
 app.use(helmet());
 
 app.use(cors());
