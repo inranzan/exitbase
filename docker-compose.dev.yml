@@ -28,3 +28,21 @@ services:
             - ./logs:/app/logs
         depends_on:
             - neon-local
+
+    # exitbase vite frontend client
+    client:
+        build:
+            context: ./client
+            dockerfile: Dockerfile
+            target: development
+        container_name: exitbase_client_dev
+        restart: unless-stopped
+        ports:
+            - "5173:5173"
+        environment:
+            - VITE_PROXY_TARGET=http://app:5000
+        volumes:
+            - ./client:/app
+            - /app/node_modules
+        depends_on:
+            - app

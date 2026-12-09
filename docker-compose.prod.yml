@@ -23,6 +23,19 @@ services:
                     cpus: "0.25"
                     memory: 128M
 
+    # exitbase production frontend client
+    client:
+        build:
+            context: ./client
+            dockerfile: Dockerfile
+            target: production
+        container_name: exitbase_client_prod
+        restart: always
+        ports:
+            - "80:80"
+        depends_on:
+            - app
+
     # drizzle migrations
     migrator:
         build:

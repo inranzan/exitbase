@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-ssr
+designs
+*.log
+npm-debug.log*
+.git
+.gitignore
+.env
+.env.*
+Dockerfile*
+nginx.conf
+README.md

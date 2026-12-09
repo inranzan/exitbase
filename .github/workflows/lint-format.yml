@@ -23,15 +23,28 @@ jobs:
               with:
                   node-version: 22
                   cache: "npm"
+                  cache-dependency-path: |
+                      package-lock.json
+                      client/package-lock.json
 
-            # install dependencies
+            # install root and client dependencies
             - name: Install dependencies
-              run: npm ci
+              run: |
+                  npm ci
+                  npm --prefix client ci
 
             # check prettier code formatting
             - name: Check formatting
               run: npm run format:check
 
-            # run eslint linter
-            - name: Run linter
+            # run root eslint linter
+            - name: Run root linter
               run: npm run lint
+
+            # run client eslint linter
+            - name: Run client linter
+              run: npm --prefix client run lint
+
+            # verify client typescript and vite production build
+            - name: Build client
+              run: npm run build
